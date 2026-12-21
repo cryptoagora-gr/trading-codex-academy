@@ -2,7 +2,7 @@ import {I,ico,codi,trophy} from './art.js';
 import {draw,scale} from './charts.js';
 import {levels} from './levels.js';
 import {createWallet} from 'wallet';
-const app=document.getElementById('app'),$=i=>document.getElementById(i),KEY='tca.v1',GOAL=50;
+const app=document.getElementById('app'),$=i=>document.getElementById(i),KEY='tca.v1',SITE='https://app.cryptoagora.gr/',GOAL=50;
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fresh=()=>({xp:0,streak:0,last:'',day:'',dayXp:0,done:[]});
 const num=v=>Number.isFinite(v)&&v>=0?Math.floor(v):0;
@@ -75,7 +75,7 @@ function profile(){
   app.innerHTML=`<main class="pad" style="padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:110px"><div class="wrap"><h1>Your profile</h1><div class="sg"><div class="st" style="background:var(--gold)"><small>Total XP</small><div><b>${P.xp}</b></div></div><div class="st" style="background:var(--mint)"><small>Levels</small><div><b>${P.done.length}/${levels.length}</b></div></div><div class="st" style="background:#ff8a3d"><small>Day streak</small><div><b>${streak()}</b></div></div></div>`+
   `<section class="panel"><h2>Seeker wallet</h2>${addr?'<p class="addr" id="ad"></p><button class="btn alt" id="wd">Disconnect</button>':`<p>Optional. The app only sees your public address. It never asks you to sign or send anything.</p><button class="btn" id="wc"${busy?' disabled':''}>${busy?'Waiting for your wallet…':'Connect wallet'}</button>`}<p class="err" id="we" role="status"></p></section>`+
   `<section class="panel"><h2>The books</h2><p>The Trading Codex series covers each of these topics in full.</p><a class="btn alt" href="https://www.amazon.com/s?k=%22The+Trading+Codex%22&i=digital-text" target="_blank" rel="noopener">See them on Amazon</a></section>`+
-  `<p class="fine">For education only, not financial advice. All charts are simulated. Trading can lose you all the money you put in. Your progress is stored on this device.</p><div id="rs"><button class="linkish" id="r1">Reset progress</button></div></div></main>`+tabs(1);
+  `<p class="fine">For education only, not financial advice. All charts are simulated. Trading can lose you all the money you put in. Your progress is stored on this device.</p><p class="fine"><a href="${SITE}privacy.html">Privacy policy</a> · <a href="${SITE}terms.html">Terms of use</a> · <a href="mailto:support@cryptoagora.gr">support@cryptoagora.gr</a></p><div id="rs"><button class="linkish" id="r1">Reset progress</button></div></div></main>`+tabs(1);
   bindTabs();if(addr)$('ad').textContent=addr;$('we').textContent=werr;
   if($('wc'))$('wc').onclick=async()=>{busy=true;werr='';profile();try{addr=await wallet.connect();if(!addr)werr='The wallet did not share an address. Try again.'}catch(e){werr=msgs[e?.message]||'The wallet did not connect. Nothing was signed or sent. Try again.'}busy=false;if(view=='profile')profile()};
   if($('wd'))$('wd').onclick=async()=>{try{await wallet.disconnect();addr=null;werr=''}catch{werr='Could not disconnect. Try again.'}if(view=='profile')profile()};

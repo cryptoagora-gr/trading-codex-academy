@@ -148,3 +148,4 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .big h2{color:light-dark(#8a6200,#ffc83d);text-shadow:none}
 .sg .st small{color:#2b1f00}
 button.linkish{background:none;border:0;text-decoration:underline;min-height:44px;color:var(--mute);padding:0}
+.legal{font-weight:600;padding-bottom:48px}.legal main{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}.legal .wrap{max-width:680px}.legal h1{font-size:clamp(32px,8vw,44px)}.legal h2{font-size:22px;margin:28px 0 6px}.legal p,.legal ul{margin:0 0 12px}.legal .date{color:var(--mute)}.legal .lead{font-size:19px;font-weight:700}.legal a{color:light-dark(#00664f,#5fd39f)}
