@@ -3,6 +3,7 @@
 A free app that teaches chart reading as a game: six short levels with quizzes and tap the chart tasks. Built for the Solana Seeker.
 
 * `src/` app source
+* `pages.mjs` privacy policy and terms
 * `docs/` built site, served by GitHub Pages
 * `npm install && node build.mjs` rebuilds into `dist/site`
 
