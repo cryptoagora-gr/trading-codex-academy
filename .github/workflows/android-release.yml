@@ -1,0 +1,47 @@
+name: Android release build
+# Started by hand. Signs with the key held in this repository's secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      version_name: { description: Version name, required: true, default: 1.0.0 }
+      version_code: { description: Version code (raise it by 1 for every update), required: true, default: '1' }
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Generate the project
+        env:
+          VN: ${{ inputs.version_name }}
+          VC: ${{ inputs.version_code }}
+        run: |
+          [[ "$VN" =~ ^[0-9]+(\.[0-9]+){1,2}$ && "$VC" =~ ^[0-9]+$ ]]
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          export SOLANA_MOBILE_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
+          npx -y solana-mobile@0.7.0 webshell init shell --manifest docs/manifest.json --url https://app.cryptoagora.gr/ --app-name "Trading Codex Academy" --application-id gr.cryptoagora.academy --version-code "$VC" --version-name "$VN"
+          rm shell/android.keystore
+      - name: Build and sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ACADEMY_KEYSTORE_BASE64 }}
+          SOLANA_MOBILE_KEYSTORE_PASSWORD: ${{ secrets.ACADEMY_KEYSTORE_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" && test -n "$SOLANA_MOBILE_KEYSTORE_PASSWORD"
+          printf %s "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+          npx -y solana-mobile@0.7.0 webshell build shell --keystore-path "$RUNNER_TEMP/release.p12" --keystore-alias academy
+          rm -f "$RUNNER_TEMP/release.p12"
+          mkdir out && cp shell/app/build/outputs/apk/release/app-release.apk out/trading-codex-academy-${{ inputs.version_name }}.apk
+      - name: Inspect
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$BT/aapt2" dump badging out/*.apk | grep -E "^package|application-label:|native-code"
+          "$BT/apksigner" verify --print-certs out/*.apk
+          sha256sum out/*.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: release-apk, path: out, retention-days: 90 }
