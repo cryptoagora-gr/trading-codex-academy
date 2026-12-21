@@ -1,0 +1,9 @@
+# Trading Codex Academy
+
+A free app that teaches chart reading as a game: six short levels with quizzes and tap the chart tasks. Built for the Solana Seeker.
+
+* `src/` app source
+* `docs/` built site, served by GitHub Pages
+* `npm install && node build.mjs` rebuilds into `dist/site`
+
+The wallet connection is optional and reads the public address only. The app never requests a signature or a transaction. All charts are simulated. For education only, not financial advice.

@@ -1,0 +1,19 @@
+{
+"type":"module",
+  "name": "academy-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@solana-mobile/wallet-standard-mobile": "^0.7.2",
+    "@wallet-standard/app": "^1.1.1",
+    "@wallet-standard/features": "^1.1.1",
+    "esbuild": "^0.28.2"
+  }
+}
