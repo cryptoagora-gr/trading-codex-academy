@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "gr.cryptoagora.academy",
+      "sha256_cert_fingerprints": [
+        "2D:A7:56:97:E4:9D:87:22:EC:F1:72:CF:E4:90:7C:00:63:90:80:90:93:36:69:C4:D5:5D:11:E5:95:56:6B:41"
+      ]
+    }
+  }
+]
