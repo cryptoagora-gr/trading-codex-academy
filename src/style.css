@@ -150,3 +150,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 button.linkish{background:none;border:0;text-decoration:underline;min-height:44px;color:var(--mute);padding:0}
 .legal{font-weight:600;padding-bottom:48px}.legal main{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}.legal .wrap{max-width:680px}.legal h1{font-size:clamp(32px,8vw,44px)}.legal h2{font-size:22px;margin:28px 0 6px}.legal p,.legal ul{margin:0 0 12px}.legal .date{color:var(--mute)}.legal .lead{font-size:19px;font-weight:700}.legal a{color:light-dark(#00664f,#5fd39f)}
 .homefoot{text-align:center;margin:0;padding-bottom:110px;line-height:1.9}
+button.ucard{width:100%;border:0;text-align:left;font:inherit;color:#fff}.ucard>span:first-child b{display:block}.ucard small,.ucard .book{font-weight:800}
+.ucard,.btn{-webkit-appearance:none}.ucard{background:linear-gradient(135deg,#0a7d56,#08694a);box-shadow:0 6px 0 #054a34}
+.ucard.shut{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);margin-bottom:14px}.ucard.shut .book{background:var(--soft);color:var(--ink)}
+.drill{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:light-dark(#fff3cf,#2f2a12);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;min-height:64px;box-shadow:0 4px 0 light-dark(#e0a91f,#8a6a10)}
+.drill>span{flex:1}.drill svg{width:32px;height:32px;flex:none}.drill b{display:block;font:800 20px/1.1 "Baloo 2",sans-serif}.drill small{font-size:14px}.drill i{font-style:normal}.drill i svg{display:block;width:26px;height:26px}
+.drill .go{background:var(--gold);color:#3b2a00;border-radius:12px;padding:6px 14px;font-weight:800}
+.drill.off{background:var(--card);border-color:var(--line);box-shadow:0 4px 0 var(--line);color:var(--mute)}
+.node.free{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 7px 0 var(--line)}.dq{color:var(--mute)}
+.welcome h1{font-size:clamp(30px,8vw,42px);margin:8px 0}.welcome .err{color:var(--bad);min-height:24px;margin:12px 0 0}.welcome .fine{margin:10px 0 0}
+.sw{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin:16px 0}.sw span{flex:1}.sw b,.sw small{display:block}.sw small{color:var(--mute);font-size:14px}.sw input{width:28px;height:28px;accent-color:#0a8a5c;flex:none}

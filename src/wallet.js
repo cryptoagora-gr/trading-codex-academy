@@ -11,3 +11,5 @@ export function createWallet(){
     async disconnect(){await find()?.features['standard:disconnect']?.disconnect()}
   };
 }
+
+export const openAll=false;
