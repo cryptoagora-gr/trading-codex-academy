@@ -1,0 +1,28 @@
+// Every visible string has Greek, both languages ask the same thing, and Greek fits the screen.
+const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert'),S=process.env.S;(async()=>{
+const P=process.cwd()+'/src/',{levels,units}=await import(P+'levels.js'),{EL}=await import(P+'el.js'),I=await import(P+'i18n.js'),D=await import(P+'drill.js'),K=await import(P+'charts.js');
+const used=new Set,miss=new Set,ck=s=>{if(!s||!/[A-Za-z]/.test(s)&&s!='1,000'||/^([ABC]|SMA \d+|Fibonacci)$/.test(s))return;used.add(s);EL[s]||miss.add(s)};
+for(const u of units)ck(u.name);
+for(const l of levels){ck(l.name);ck(l.sum);for(const s of l.steps){[s.h,s.b,s.tip,s.q,s.why,s.slide?.label,...(s.o||[]),...(s.leg||[]).map(g=>g[0])].forEach(ck);if(s.chart){const c=s.chart(s.slide?.v);[...(c.hl||[]),...(c.labels||[])].forEach(x=>ck(x[1]))}}}
+const src=fs.readFileSync('src/app.js','utf8');for(const m of src.matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g))ck(m[1]);for(const m of src.matchAll(/'((?:[^'\\]|\\.)*)'/g))if(EL[m[1]])used.add(m[1]);
+const nums=s=>(s.match(/\d+(?:[.,]\d+)*%?/g)||[]).map(x=>x.replace(/,(?=\d{3})/g,'')).sort().join(' ');
+for(const s of used)if(EL[s]&&nums(s)!=nums(EL[s])&&!['Out of hearts','A coin'].some(x=>s.startsWith(x)))console.log('numbers differ:',s,'|',EL[s]);
+for(const[k,v]of Object.entries(EL)){assert(!/[–—]| - /.test(v),v);const h=x=>(x.match(/\{\w+\}/g)||[]).sort().join();assert.equal(h(k),h(v),k)}
+let n=0;for(let d=0;d<600;d++)for(const l of levels){I.setLang('en');const a=D.makers(d*31+7)[l.id]();I.setLang('el');const b=D.makers(d*31+7)[l.id]();assert.equal(a.a,b.a);if(a.target)assert.deepEqual(a.target,b.target);for(const x of[b.q,b.why,...(b.o||[])]){assert(!/[{}]|undefined|NaN/.test(x),x);if(/[A-Za-z]{3}/.test(x.replace(/RSI|golden cross|bullish engulfing|stop/gi,'')))miss.add(x)}(b.leg||[]).forEach(g=>ck(g[0]));for(const[x,y]of[[a.q,b.q],[a.why,b.why]])assert.equal(nums(x),nums(y),x+' | '+y);if(b.o)assert.equal(new Set(b.o).size,4);n++}
+I.setLang('en');console.log('missing',[...miss],'unused',Object.keys(EL).filter(k=>!used.has(k)&&!fs.readFileSync('src/drill.js','utf8').includes(k)&&!/^Waves 1|wick/.test(k)),'drills compared',n);
+const b=await chromium.launch(),errs=[];
+for(const [cs,w] of[['light',360],['dark',360],['light',320]]){const c=await b.newContext({viewport:{width:w,height:780},colorScheme:cs,locale:'el-GR'});await c.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname!='track.test')return r.fulfill({contentType:'image/gif',body:''});const f='dist/site'+u.pathname.replace(/\/$/,'/index.html');if(!fs.existsSync(f)){errs.push('404 '+f);return r.fulfill({status:404})}r.fulfill({contentType:{html:'text/html;charset=utf-8',js:'text/javascript',css:'text/css',png:'image/png',woff2:'font/woff2',json:'application/json'}[f.split('.').pop()]||'text/plain',body:fs.readFileSync(f)})});
+ const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()=='error'&&errs.push(m.text()));await p.goto('https://track.test/');
+ const fit=async t=>{const o=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('button:not(.node),.lab,.chip,.st,.book,.say,h1,h2')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!='inline').map(e=>e.className+':'+e.textContent.slice(0,40))]);if(o[0]>0||o.length>1)errs.push(`${w} ${t} ${JSON.stringify(o)}`)},shot=t=>p.screenshot({path:`${S}/el-${cs}${w}-${t}.png`,fullPage:t=='home'});
+ assert.equal(await p.evaluate(()=>document.documentElement.lang),'el');await p.waitForTimeout(400);await fit('welcome');await shot('welcome');
+ await p.click('[data-l="en"]');assert.match(await p.textContent('h1'),/Welcome/);await p.reload();assert.match(await p.textContent('h1'),/Welcome/);await p.click('[data-l="el"]');await p.click('#sk');
+ I.setLang('el');
+ for(let l=0;l<12;l++){await p.click('#cta');for(let k=0;k<5;k++){const s=levels[l].steps[k];await fit(levels[l].id+k);const latin=await p.evaluate(()=>document.querySelector('#app').innerText.replace(/RSI|SMA|Fibonacci|Elliott|golden cross|golden pocket|death cross|bullish|bearish|engulfing|hanging man|retest|stop|traders?|short|XP/gi,'').match(/[A-Za-z]{3,}/g));if(latin)errs.push('latin '+levels[l].id+k+' '+latin);
+  if(s.t=='mcq')await p.click(`.opt[data-i="${s.a}"]`);if(s.t=='tap'){const bx=await p.locator('#ch').boundingBox(),z=K.scale(s.chart(),bx.width);await p.mouse.click(bx.x+(s.target.x?z.X(s.target.x[0]):bx.width/2),bx.y+(s.target.y?z.Y(97):100))}
+  if(s.t!='learn'){await p.click('#go');assert.equal(await p.textContent('.fb h3'),'Σωστά!');await fit('fb'+levels[l].id+k)}
+  if(s.chart&&w==360&&cs=='light'){await p.waitForTimeout(150);await shot('L'+l+k)}await p.click('#go')}
+  await fit('done'+l);if(l==5)await shot('done');await p.click('#hm');await fit('home'+l);if(l==6)await shot('home')}
+ await p.click('#dr');for(let k=0;k<3;k++){await fit('dr'+k);if(await p.$('.opt'))await p.click('.opt');else await p.click('#ch');await p.click('#go');await fit('drf'+k);if(k==0)await shot('drill');await p.click('#go')}await fit('drend');await p.click('#hm');
+ await p.click('#tab1');await fit('profile');await shot('profile');const old=await p.evaluate(()=>localStorage['tca.v1']);await p.click('.lr [data-l="en"]');assert.match(await p.textContent('h1'),/Your profile/);assert.equal(await p.evaluate(()=>localStorage['tca.v1']),old);
+ for(const f of['privacy-el.html','terms-el.html','privacy.html']){await p.goto('https://track.test/'+f);await fit(f);if(cs=='light'&&w==360)await shot(f)}await c.close()}
+console.log('errors',errs);await b.close();process.exit(errs.length||miss.size?1:0)})().catch(e=>{console.error(e);process.exit(1)});
