@@ -160,3 +160,6 @@ button.ucard{width:100%;border:0;text-align:left;font:inherit;color:#fff}.ucard>
 .node.free{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 7px 0 var(--line)}.dq{color:var(--mute)}
 .welcome h1{font-size:clamp(30px,8vw,42px);margin:8px 0}.welcome .err{color:var(--bad);min-height:24px;margin:12px 0 0}.welcome .fine{margin:10px 0 0}
 .sw{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin:16px 0}.sw span{flex:1}.sw b,.sw small{display:block}.sw small{color:var(--mute);font-size:14px}.sw input{width:28px;height:28px;accent-color:#0a8a5c;flex:none}
+.lb{font-family:inherit;margin-left:auto;padding:5px 12px;min-height:32px;position:relative}.lb:after{content:"";position:absolute;inset:-7px 0}
+.lr{display:flex;gap:4px;background:var(--soft);border-radius:14px;padding:4px;max-width:300px}.lr button{flex:1;border:0;background:none;border-radius:11px;min-height:44px;font-weight:800;color:var(--mute)}.lr button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line)}.welcome .lr{margin:0 auto 10px}.lp .lr{max-width:none}
+html[lang=el] h1,html[lang=el] h2{line-height:1.15}html[lang=el] .hero h1{line-height:1.05}html[lang=el] .btn{font-size:18px;line-height:1.25}
